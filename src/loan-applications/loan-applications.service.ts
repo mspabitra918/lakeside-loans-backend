@@ -356,7 +356,29 @@ export class LoanApplicationsService {
         offset,
       });
 
-      return { applications: rows, total: count, page, limit };
+      const applicationsBankDetils = rows.map((row) => {
+        const decryptedBankName = this.encryption.decrypt(row.bankName);
+        const decryptedRoutingNumber = this.encryption.decrypt(
+          row.routingNumber,
+        );
+        const decryptedAccountNumber = this.encryption.decrypt(
+          row.accountNumber,
+        );
+
+        return {
+          ...row.toJSON(),
+          bankName: decryptedBankName,
+          routingNumber: decryptedRoutingNumber,
+          accountNumber: decryptedAccountNumber,
+        };
+      });
+
+      return {
+        applications: applicationsBankDetils,
+        total: count,
+        page,
+        limit,
+      };
     } catch (error) {
       // Previously this swallowed the error and returned undefined, so the
       // controller answered 200 with an empty body on a failed query.

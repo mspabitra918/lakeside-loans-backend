@@ -15,7 +15,7 @@ export const COLOR = {
 
 export const CONTACT = {
   website: process.env.FRONTEND_URL ?? "https://zippycash.online",
-  local: { display: "(747) 202-9713", tel: "+17472029713" },
+  local: { display: "‪(747) 217-2850", tel: "+1‪7472172850" },
 } as const;
 
 export type DripCtaTarget = "verify" | "phone";
