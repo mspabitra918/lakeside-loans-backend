@@ -111,6 +111,7 @@ export class LoanApplicationsService {
           amountRequested: dto.amountRequested.toFixed(2),
           purpose: dto.purpose,
           termMonths: dto.termMonths,
+          monthlyIncome: dto.monthlyIncome.toFixed(2),
           firstName: dto.firstName,
           lastName: dto.lastName,
           email: dto.email.toLowerCase(),

@@ -90,6 +90,10 @@ export class LoanApplication extends Model<LoanApplication> {
   })
   declare termMonths: LoanTermMonths;
 
+  /** Self-reported monthly net (take-home) income, USD. Null on legacy rows. */
+  @Column({ type: DataType.DECIMAL(12, 2), allowNull: true })
+  declare monthlyIncome: string | null;
+
   @Column({ type: DataType.STRING(100), allowNull: false })
   declare firstName: string;
 

@@ -28,6 +28,9 @@ export const LOAN_TERMS_MONTHS = [12, 24, 36, 48, 60] as const;
 export const MIN_LOAN_AMOUNT = 1_000;
 export const MAX_LOAN_AMOUNT = 25_000;
 
+export const MIN_MONTHLY_INCOME = 1;
+export const MAX_MONTHLY_INCOME = 1_000_000;
+
 const trim = ({ value }: { value: unknown }) =>
   typeof value === "string" ? value.trim() : value;
 
@@ -46,6 +49,12 @@ export class CreateLoanApplicationDto {
   @IsInt()
   @IsIn(LOAN_TERMS_MONTHS as readonly number[])
   termMonths!: number;
+
+  /** Monthly net (take-home) income in USD. */
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(MIN_MONTHLY_INCOME)
+  @Max(MAX_MONTHLY_INCOME)
+  monthlyIncome!: number;
 
   @Transform(trim)
   @IsString()
